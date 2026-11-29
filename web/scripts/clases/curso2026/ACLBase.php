@@ -147,6 +147,7 @@
          */
         abstract function setNombre(int $codUsuario,string $nombre):bool;
 
+        
         /**
          * Función que asigna una contraseña a un usuario
          *
