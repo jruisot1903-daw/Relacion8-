@@ -41,7 +41,11 @@ const COLORESTEXTO = [
 
 include(RUTABASE."/aplicacion/plantilla/plantilla.php");
 include(RUTABASE."/scripts/libreria/validacion.php");
-session_start();           
-$acl    = new ACLArray();
+session_start();
+require_once(RUTABASE . "/aplicacion/config/acceso_bd.php");
+$acl    = new ACLBD($servidor, $usuario, $contrasena, $baseDatos);
+if ($acl->hayConexion()) {
+    $acl->crearRolesIniciales();
+}
 $acceso = new Acceso();
 //creo todos los objetos que necesita mi aplicación

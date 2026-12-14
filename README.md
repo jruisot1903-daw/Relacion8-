@@ -15,6 +15,7 @@ La estructura inicial del repositorio es:
 Se debe configurar para que enlace xDebug con el contenedor.  
 Para ello, modificar el archivo para que quede:  
 ```
+
     {
             "name": "Listen for Xdebug",
             "type": "php",
@@ -31,4 +32,15 @@ OJO: Para que funcione la depuración, debemos abrir en Visual Studio la carpeta
 He creado dos ficheros Docker-compose. Uno solo con PHP (docker-compose.yml) y otro con PHP-mysql-phpmyadmin(docker-compose-bd).
 Desde una terminal ejecutar el siguiente comando que activa el contenedor con el docker-compose deseeado.    
 ```docker compose -f docker-compose.yml up```  
-A partir de aquí se activará la depuración en visual basic y procedemos a depurar.   
+A partir de aquí se activará la depuración en visual basic y procedemos a depurar.
+
+### Relación 9 (MySQL y CRUD de usuarios)
+
+El contenedor PHP se conecta al servicio Compose `bd`; phpMyAdmin está disponible en `http://localhost:8086` y la aplicación PHP en `http://localhost:8085`. `.env` se excluye de Git y debe contener `MYSQL_DATABASE=practica9` y las credenciales de MySQL.
+
+1. Arranca los servicios: `docker compose -f docker-compose-bd.yml up -d`.
+2. En phpMyAdmin, entra como `root` y ejecuta/importa `sql/practica9.sql`. Esto crea el esquema y tablas y concede acceso a `2daw` sobre `practica9`.
+3. Crea el primer administrador desde PowerShell: `docker compose -f docker-compose-bd.yml exec php php /var/www/html/scripts/crear_admin.php admin "cambia-esta-clave"`.
+4. Inicia sesión en `http://localhost:8085` con esas credenciales. El rol administrador incluye permisos 2 y 3; la gestión de usuarios aparece en el menú.
+
+Las altas, cambios y borrados lógicos actualizan usuarios y ACL en una transacción. No ejecutes `docker compose down -v` salvo que quieras borrar el volumen MySQL persistente.

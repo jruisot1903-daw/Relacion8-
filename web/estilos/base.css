@@ -68,14 +68,23 @@ title {
 
 /* --- MENÚ PRINCIPAL: ESTILO SHOWROOM --- */
 #barraMenu {
-  display: flex;          
-  list-style: none;       
+  display: block;
   margin: 0 0 20px 0;      
   padding: 0;             
   gap: 10px;              
   background: #f4f1ea;
   border: 1px solid #e0d9d3;
   border-radius: 6px;
+}
+
+#barraMenu ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0 10px;
 }
 
 #barraMenu li {
@@ -285,4 +294,46 @@ label {
   padding: 12px;
   border-radius: 4px;
   margin-bottom: 15px;
+}
+
+/* Tabla del CRUD de usuarios */
+.tabla-contenedor {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 18px;
+  border: 1px solid #e0d9d3;
+  border-radius: 6px;
+}
+
+.tabla-usuarios {
+  min-width: 720px;
+  margin-top: 0;
+  border: 0;
+}
+
+.tabla-usuarios th,
+.tabla-usuarios td {
+  padding: 14px 18px;
+  vertical-align: middle;
+}
+
+.tabla-usuarios th:first-child,
+.tabla-usuarios td:first-child {
+  width: 95px;
+  text-align: center;
+}
+
+.tabla-usuarios td img {
+  display: block;
+  margin: 0 auto;
+  border: 2px solid #e0d9d3;
+}
+
+.tabla-usuarios .acciones-usuario {
+  white-space: nowrap;
+}
+
+.tabla-usuarios .acciones-usuario a {
+  display: inline-block;
+  margin-right: 10px;
 }
