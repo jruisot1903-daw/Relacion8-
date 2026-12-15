@@ -7,6 +7,7 @@ require_once __DIR__ . '/comun.php';
 $nick = trim($_GET['nick'] ?? '');
 $provincia = trim($_GET['provincia'] ?? '');
 $borrado = $_GET['borrado'] ?? '';
+$fechaNac = trim($_GET['fecha_nacimiento'] ?? '');
 $orden = $_GET['orden'] ?? 'nick';
 $ordenes = ['nick'=>'nick', 'provincia'=>'provincia', 'nombre'=>'nombre'];
 $ordenSql = $ordenes[$orden] ?? 'nick';
@@ -37,10 +38,10 @@ $barraUbi = [
 inicioCabecera("Usuarios");
 finCabecera();
 inicioCuerpo("Usuarios", $barraUbi);
-cuerpo($usuarios, $nick, $provincia, $borrado, $orden, $ordenes);
+cuerpo($usuarios, $nick, $provincia, $borrado,$fechaNac, $orden, $ordenes);
 finCuerpo();
 
-function cuerpo(mysqli_result $usuarios, string $nick, string $provincia, string $borrado, string $orden, array $ordenes): void
+function cuerpo(mysqli_result $usuarios, string $nick, string $provincia, string $borrado,string $fechaNac, string $orden, array $ordenes): void
 {
     global $acceso;
 ?>
@@ -63,7 +64,7 @@ function cuerpo(mysqli_result $usuarios, string $nick, string $provincia, string
     <?php if ($acceso->puedePermiso(3)): ?><p><a href="nuevoUsuario.php">Añadir usuario</a></p><?php endif; ?>
     <div class="tabla-contenedor">
     <table class="tabla tabla-usuarios">
-        <thead><tr><th>Foto</th><th>Nick</th><th>Nombre</th><th>Provincia</th><th>Borrado</th><th>Acciones</th></tr></thead>
+        <thead><tr><th>Foto</th><th>Nick</th><th>Nombre</th><th>Provincia</th><th>Fecha Nacimiento</th><th>Borrado</th><th>Acciones</th></tr></thead>
         <tbody>
         <?php $fila = 0; while ($usuario = $usuarios->fetch_assoc()): $fila++; ?>
             <tr class="<?= $fila % 2 === 0 ? 'par' : 'impar' ?>">
@@ -71,6 +72,7 @@ function cuerpo(mysqli_result $usuarios, string $nick, string $provincia, string
                 <td><?= escapar($usuario['nick']) ?></td>
                 <td><?= escapar($usuario['nombre']) ?></td>
                 <td><?= escapar($usuario['provincia']) ?></td>
+                <td><?= escapar($usuario['fecha_nacimiento']) ?></td>
                 <td><?= $usuario['borrado'] ? 'Si' : 'No' ?></td>
                 <td class="acciones-usuario"><a href="verUsuario.php?id=<?= (int)$usuario['cod_usuario'] ?>">Ver</a>
                     <?php if ($acceso->puedePermiso(3)): ?><a href="modificarUsuario.php?id=<?= (int)$usuario['cod_usuario'] ?>">Modificar</a><a href="borrarUsuario.php?id=<?= (int)$usuario['cod_usuario'] ?>">Borrar</a><?php endif; ?>

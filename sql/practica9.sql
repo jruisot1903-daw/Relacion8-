@@ -1,31 +1,9 @@
--- phpMyAdmin SQL Dump
--- version 5.2.3
--- https://www.phpmyadmin.net/
---
--- Servidor: BD
--- Tiempo de generación: 14-12-2026 a las 15:50:11
--- Versión del servidor: 26.10.0
--- Versión de PHP: 8.3.37
+CREATE DATABASE IF NOT EXISTS `practica9` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish2_ci;
+USE `practica9`;
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
-
-
-/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
-/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
-/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!40101 SET NAMES utf8mb4 */;
-
---
--- Base de datos: `practica9`
---
-
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `acl_roles`
---
 
 CREATE TABLE `acl_roles` (
   `cod_acl_role` int NOT NULL,
@@ -42,21 +20,11 @@ CREATE TABLE `acl_roles` (
   `perm10` tinyint(1) NOT NULL DEFAULT '0'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish2_ci;
 
---
--- Volcado de datos para la tabla `acl_roles`
---
-
 INSERT INTO `acl_roles` (`cod_acl_role`, `nombre`, `perm1`, `perm2`, `perm3`, `perm4`, `perm5`, `perm6`, `perm7`, `perm8`, `perm9`, `perm10`) VALUES
 (1, 'administrador', 1, 1, 1, 0, 0, 0, 0, 0, 0, 0),
 (2, 'consulta', 0, 1, 0, 0, 0, 0, 0, 0, 0, 0),
 (3, 'editor', 0, 1, 1, 0, 0, 0, 0, 0, 0, 0),
 (4, 'sin_acceso', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `acl_usuarios`
---
 
 CREATE TABLE `acl_usuarios` (
   `cod_acl_usuario` int NOT NULL,
@@ -67,10 +35,6 @@ CREATE TABLE `acl_usuarios` (
   `borrado` tinyint(1) NOT NULL DEFAULT '0'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish2_ci;
 
---
--- Volcado de datos para la tabla `acl_usuarios`
---
-
 INSERT INTO `acl_usuarios` (`cod_acl_usuario`, `nick`, `nombre`, `contrasenia`, `cod_acl_role`, `borrado`) VALUES
 (1, 'admin', 'Administrador', 'f1575b49081d7abe41fd7f150f4a2d0a7c22a96b', 1, 0),
 (2, 'admin_demo', 'Administradora de prueba', '05a1eec678eb016154db70063a2e7ad47fee3b67', 1, 0),
@@ -80,12 +44,6 @@ INSERT INTO `acl_usuarios` (`cod_acl_usuario`, `nick`, `nombre`, `contrasenia`, 
 (6, 'sinpermiso', 'Usuario sin permisos', '05a1eec678eb016154db70063a2e7ad47fee3b67', 4, 0),
 (7, 'borrado_demo', 'Cuenta borrada de prueba', '05a1eec678eb016154db70063a2e7ad47fee3b67', 2, 1),
 (8, 'soto', 'soto', '157ab3d415f9182bd72dcbff52879a2e9bf95d4e', 1, 0);
-
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `usuarios`
---
 
 CREATE TABLE `usuarios` (
   `cod_usuario` int NOT NULL,
@@ -101,74 +59,34 @@ CREATE TABLE `usuarios` (
   `foto` varchar(50) COLLATE utf8mb4_spanish2_ci NOT NULL DEFAULT ''
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish2_ci;
 
---
--- Volcado de datos para la tabla `usuarios`
---
-
 INSERT INTO `usuarios` (`cod_usuario`, `nick`, `nombre`, `nif`, `direccion`, `poblacion`, `provincia`, `cp`, `fecha_nacimiento`, `borrado`, `foto`) VALUES
 (1, 'admin', 'Administrador', '87654321O', 'Nuketown 2025', 'Machachuchen', 'Nevada', '12345', '2000-02-17', 0, ''),
 (6, 'sinpermiso', 'Usuario sin permisos', '55555555E', 'Calle Norte 5', 'Zaragoza', 'Zaragoza', '50001', '1999-03-08', 0, 'error_320x320.png'),
 (14, 'soto', 'soto', '12345678P', 'C/Nueva', 'Villa Nueva de Algaidas', 'Malaga', '29310', '2004-03-19', 0, 'soto.png');
 
---
--- Índices para tablas volcadas
---
-
---
--- Indices de la tabla `acl_roles`
---
 ALTER TABLE `acl_roles`
   ADD PRIMARY KEY (`cod_acl_role`),
   ADD UNIQUE KEY `nombre` (`nombre`);
 
---
--- Indices de la tabla `acl_usuarios`
---
 ALTER TABLE `acl_usuarios`
   ADD PRIMARY KEY (`cod_acl_usuario`),
   ADD UNIQUE KEY `nick` (`nick`),
   ADD KEY `cod_acl_role` (`cod_acl_role`);
 
---
--- Indices de la tabla `usuarios`
---
 ALTER TABLE `usuarios`
   ADD PRIMARY KEY (`cod_usuario`),
   ADD UNIQUE KEY `nick` (`nick`);
 
---
--- AUTO_INCREMENT de las tablas volcadas
---
-
---
--- AUTO_INCREMENT de la tabla `acl_roles`
---
 ALTER TABLE `acl_roles`
   MODIFY `cod_acl_role` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
---
--- AUTO_INCREMENT de la tabla `acl_usuarios`
---
 ALTER TABLE `acl_usuarios`
   MODIFY `cod_acl_usuario` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
---
--- AUTO_INCREMENT de la tabla `usuarios`
---
 ALTER TABLE `usuarios`
   MODIFY `cod_usuario` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
---
--- Restricciones para tablas volcadas
---
-
---
--- Filtros para la tabla `acl_usuarios`
---
 ALTER TABLE `acl_usuarios`
   ADD CONSTRAINT `fk_acl_roles` FOREIGN KEY (`cod_acl_role`) REFERENCES `acl_roles` (`cod_acl_role`) ON UPDATE CASCADE;
-COMMIT;
 
-/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
-/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
-/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+COMMIT;
